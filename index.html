@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EA AI - Yapay Zeka ile Dijital Dönüşüm</title>
+  <meta name="description" content="EA AI - Yapay zeka destekli sosyal medya içerikleri, web tasarımı ve logo tasarımı hizmetleri.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: hsl(210 40% 7%);
+      --fg: hsl(200 20% 90%);
+      --card: hsl(210 35% 10%);
+      --muted: hsl(210 15% 55%);
+      --border: hsl(210 25% 18%);
+      --primary: hsl(174 72% 56%);
+      --accent: hsl(280 60% 65%);
+      --neon-pink: hsl(300 60% 65%);
+      --neon-green: hsl(80 70% 55%);
+      --gradient-neon: linear-gradient(135deg, hsl(300 60% 65%), hsl(174 72% 56%), hsl(80 70% 55%));
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background: var(--bg); color: var(--fg); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', sans-serif; }
+    .text-gradient { background: var(--gradient-neon); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glow { box-shadow: 0 0 30px hsla(174,72%,56%,0.15), 0 0 60px hsla(280,60%,65%,0.08); }
+
+    /* Navbar */
+    nav { position:fixed; top:0; left:0; right:0; z-index:50; background:hsla(210,40%,7%,0.8); backdrop-filter:blur(20px); border-bottom:1px solid hsla(210,25%,18%,0.5); }
+    nav .inner { max-width:72rem; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem; height:4rem; }
+    nav .brand { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.125rem; }
+    nav .links { display:flex; gap:1.5rem; }
+    nav .links a { font-family:'Space Grotesk',sans-serif; font-size:0.875rem; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+    nav .links a:hover { color:var(--fg); }
+
+    /* Hero */
+    .hero { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:6rem 1.5rem 4rem; position:relative; overflow:hidden; }
+    .hero h1 { font-size:clamp(2rem,5vw,4.5rem); font-weight:700; line-height:1.1; margin-bottom:1.5rem; }
+    .hero p { font-size:1.125rem; color:var(--muted); max-width:36rem; margin:0 auto 2.5rem; line-height:1.7; }
+    .hero .btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .hero .btns a { padding:1rem 2rem; border-radius:0.5rem; font-family:'Space Grotesk',sans-serif; font-weight:600; text-decoration:none; font-size:0.95rem; transition:all 0.2s; }
+    .btn-primary { background:var(--primary); color:var(--bg); box-shadow:0 0 20px hsla(174,72%,56%,0.3); }
+    .btn-outline { border:1px solid var(--border); color:var(--fg); }
+    .btn-outline:hover { border-color:var(--primary); }
+
+    /* Services */
+    .services { padding:6rem 1.5rem; max-width:72rem; margin:0 auto; }
+    .section-header { text-align:center; margin-bottom:4rem; }
+    .section-header h2 { font-size:clamp(1.75rem,4vw,3rem); font-weight:700; margin-bottom:1rem; }
+    .section-header p { color:var(--muted); font-size:1.125rem; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .card { padding:2rem; border-radius:0.75rem; border:1px solid var(--border); background:var(--card); transition:all 0.3s; }
+    .card:hover { border-color:hsla(174,72%,56%,0.3); }
+    .card .icon { width:3rem; height:3rem; border-radius:0.5rem; display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem; font-size:1.5rem; }
+    .card h3 { font-size:1.25rem; font-weight:600; margin-bottom:0.75rem; }
+    .card p { color:var(--muted); line-height:1.7; }
+    .icon-1 { background:linear-gradient(135deg, var(--neon-pink), var(--primary)); }
+    .icon-2 { background:linear-gradient(135deg, var(--primary), var(--neon-green)); }
+    .icon-3 { background:linear-gradient(135deg, var(--neon-green), var(--neon-pink)); }
+    .icon-4 { background:linear-gradient(135deg, var(--primary), var(--neon-pink)); }
+
+    /* Vision & Mission */
+    .vm { padding:6rem 1.5rem; max-width:64rem; margin:0 auto; }
+    .vm-block { display:grid; grid-template-columns:auto 1fr; gap:2rem; margin-bottom:4rem; align-items:start; }
+    .vm-icon { padding:1rem; border-radius:0.75rem; background:linear-gradient(135deg, hsla(174,72%,56%,0.2), hsla(300,60%,65%,0.2)); font-size:2rem; }
+    .vm-block h2 { font-size:1.75rem; font-weight:700; margin-bottom:1rem; }
+    .vm-block p { color:var(--muted); font-size:1.125rem; line-height:1.8; }
+    .values { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; margin-top:3rem; }
+    .value-card { padding:1.5rem; border-radius:0.75rem; border:1px solid var(--border); background:var(--card); }
+    .value-card h3 { font-size:1.125rem; font-weight:600; margin:0.75rem 0 0.5rem; }
+    .value-card p { color:var(--muted); font-size:0.95rem; }
+
+    /* Contact */
+    .contact { padding:6rem 1.5rem; max-width:48rem; margin:0 auto; }
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+    .contact-card { display:flex; align-items:center; gap:1.25rem; padding:1.5rem; border-radius:0.75rem; border:1px solid var(--border); background:var(--card); text-decoration:none; color:var(--fg); transition:border-color 0.3s; }
+    .contact-card:hover { border-color:hsla(174,72%,56%,0.4); }
+    .contact-card .c-icon { padding:0.75rem; border-radius:0.5rem; background:hsla(174,72%,56%,0.1); font-size:1.25rem; }
+    .contact-card .c-label { font-size:0.875rem; color:var(--muted); margin-bottom:0.25rem; }
+    .contact-card .c-value { font-family:'Space Grotesk',sans-serif; font-weight:600; }
+
+    /* Footer */
+    footer { border-top:1px solid var(--border); padding:2.5rem 1.5rem; }
+    footer .inner { max-width:72rem; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    footer .copyright { font-size:0.875rem; color:var(--muted); }
+
+    @media (max-width:640px) {
+      nav .links { display:none; }
+      .vm-block { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="inner">
+      <span class="brand text-gradient">EA AI</span>
+      <div class="links">
+        <a href="#hero">Ana Sayfa</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#vizyon">Vizyon &amp; Misyon</a>
+        <a href="#iletisim">İletişim</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div>
+      <h1>Yapay Zeka ile <span class="text-gradient">Dijital Dönüşüm</span></h1>
+      <p>Markanızı geleceğe taşıyoruz. AI destekli sosyal medya içerikleri, web tasarımı ve logo tasarımı ile işletmenizi bir adım öne çıkarın.</p>
+      <div class="btns">
+        <a href="#iletisim" class="btn-primary">Hemen Başlayın</a>
+        <a href="#hizmetler" class="btn-outline">Hizmetlerimiz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="hizmetler">
+    <div class="section-header">
+      <h2><span class="text-gradient">Hizmetlerimiz</span></h2>
+      <p>Yapay zeka teknolojileri ile dijital varlığınızı güçlendiriyoruz</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon icon-1">🎬</div>
+        <h3>Sosyal Medya İçerikleri</h3>
+        <p>Yapay zeka ile markanız için dikkat çekici görseller ve videolar oluşturuyoruz. Instagram, TikTok ve diğer platformlar için optimize edilmiş içerikler.</p>
+      </div>
+      <div class="card">
+        <div class="icon icon-2">🌐</div>
+        <h3>Web Sitesi Tasarımı</h3>
+        <p>Modern, hızlı ve etkileyici web siteleri tasarlıyoruz. Mobil uyumlu, SEO dostu ve kullanıcı deneyimi odaklı çözümler.</p>
+      </div>
+      <div class="card">
+        <div class="icon icon-3">🎨</div>
+        <h3>Logo Tasarımı</h3>
+        <p>Markanızı temsil eden benzersiz ve akılda kalıcı logolar tasarlıyoruz. AI destekli yaratıcı süreçlerle fark yaratın.</p>
+      </div>
+      <div class="card">
+        <div class="icon icon-4">✨</div>
+        <h3>AI Danışmanlık</h3>
+        <p>İşletmeniz için en uygun yapay zeka çözümlerini belirliyoruz. Otomasyon ve verimlilik artışı için stratejik rehberlik.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="vm" id="vizyon">
+    <div class="section-header">
+      <h1><span class="text-gradient">Vizyon &amp; Misyon</span></h1>
+      <p>Geleceği şekillendiren yapay zeka çözümleri</p>
+    </div>
+
+    <div class="vm-block">
+      <div class="vm-icon">👁️</div>
+      <div>
+        <h2>Vizyonumuz</h2>
+        <p>Türkiye'nin ve bölgenin en yenilikçi yapay zeka destekli dijital ajansı olmak. İşletmelerin dijital dönüşüm süreçlerinde lider rol üstlenerek, AI teknolojilerini herkes için erişilebilir kılmak ve markaların dijital dünyada kalıcı bir iz bırakmasını sağlamak.</p>
+      </div>
+    </div>
+
+    <div class="vm-block">
+      <div class="vm-icon" style="background:linear-gradient(135deg, hsla(80,70%,55%,0.2), hsla(174,72%,56%,0.2))">🎯</div>
+      <div>
+        <h2>Misyonumuz</h2>
+        <p>Yapay zeka teknolojilerini kullanarak firmaların sosyal medya varlığını güçlendirmek, dikkat çekici görseller ve videolar üretmek, modern web siteleri tasarlamak ve özgün logo tasarımları ile markaların kimliklerini oluşturmak. Her projede yenilikçi, hızlı ve sonuç odaklı çözümler sunarak müşterilerimizin dijital başarısına katkıda bulunmak.</p>
+      </div>
+    </div>
+
+    <div class="section-header"><h2><span class="text-gradient">Değerlerimiz</span></h2></div>
+    <div class="values">
+      <div class="value-card">
+        <div>💡</div>
+        <h3>İnovasyon</h3>
+        <p>Yapay zeka teknolojilerini yaratıcı çözümlerle birleştiriyoruz.</p>
+      </div>
+      <div class="value-card">
+        <div>🚀</div>
+        <h3>Hız</h3>
+        <p>Projelerinizi en kısa sürede, en yüksek kalitede teslim ediyoruz.</p>
+      </div>
+      <div class="value-card">
+        <div>👥</div>
+        <h3>İşbirliği</h3>
+        <p>Müşterilerimizle birlikte çalışarak en iyi sonuçları elde ediyoruz.</p>
+      </div>
+      <div class="value-card">
+        <div>🛡️</div>
+        <h3>Güvenilirlik</h3>
+        <p>Her projede tutarlı kalite ve profesyonel hizmet sunuyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="iletisim">
+    <div class="section-header">
+      <h2><span class="text-gradient">İletişime Geçin</span></h2>
+      <p>Projenizi konuşalım, birlikte harika işler çıkaralım</p>
+    </div>
+    <div class="contact-grid">
+      <a href="tel:+905421881084" class="contact-card">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-label">Telefon</div>
+          <div class="c-value">0542 188 10 84</div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/ea.ai07/" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <div class="c-icon">📸</div>
+        <div>
+          <div class="c-label">Instagram</div>
+          <div class="c-value">@ea.ai07</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="inner">
+      <span class="brand text-gradient" style="font-family:'Space Grotesk',sans-serif;font-weight:700;">EA AI</span>
+      <p class="copyright">© 2026 EA AI. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
